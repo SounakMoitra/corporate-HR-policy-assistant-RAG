@@ -1,0 +1,24 @@
+python-dotenv
+
+# framework / technology for ai agents
+langchain 
+langchain-core 
+langchain-community
+
+
+## llm providers
+langchain-groq
+langchain-text-splitters
+
+
+# vector store
+faiss-cpu
+
+
+# notebook
+jupyter
+ipykernel
+
+
+# web app
+streamlit
