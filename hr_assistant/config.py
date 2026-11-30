@@ -12,6 +12,7 @@ JINA_API_KEY = os.getenv("JINA_API_KEY")
 
 BASE_DIR = Path.cwd().parent if Path.cwd().name == "notebooks" else Path.cwd()
 DATA_FILE_PATH = BASE_DIR / "data" / "hr_policy.txt"
+VECTOR_STORE_PATH = BASE_DIR / "data" / "faiss_index"
 
 
 LLM_MODEL_NAME = "openai/gpt-oss-20b"
