@@ -30,7 +30,7 @@ SYSTEM_PROMPT = """
 """
 
 def check_api_keys() -> None:
-    """Stop early with a clear message if a required API key is missing."""
+    """ Stop early with a clear message if a required API key is missing. """
 
     if not GROQ_API_KEY:
         raise ValueError("GROQ_API_KEY not found. Please add it to .env file.")
