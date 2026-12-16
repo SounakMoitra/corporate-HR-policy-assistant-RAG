@@ -35,6 +35,8 @@ def check_api_keys() -> None:
 
     if not GROQ_API_KEY:
         raise ValueError("GROQ_API_KEY not found. Please add it to .env file.")
+    if not GEMINI_API_KEY:
+        raise ValueError("GEMINI_API_KEY not found. please add it to .env file.")
     if not JINA_API_KEY:
         raise ValueError("JINA_API_KEY not found. Please add it to .env file.")
     if not OPENROUTER_API_KEY:
