@@ -1,4 +1,7 @@
 from langchain.tools import tool
+from hr_assistant.logger import get_logger
+
+logger = get_logger(__name__)
 
 def create_search_tool(retriever):
     """ Returns a @tool function that searches the HR policy document. """
@@ -10,7 +13,10 @@ def create_search_tool(retriever):
             notice period, reimbursement, code of conduct, holidays, or exit process.
         """
 
+        logger.info("search_hr_policy() is called with query: %s", question)
         matching_chunks = retriever.invoke(question)
+        logger.info("Found %d matching chunk(s)", len(matching_chunks))
+
         return "\n\n".join(chunk.page_content for chunk in matching_chunks)
 
     return search_hr_policy
