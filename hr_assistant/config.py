@@ -10,6 +10,13 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 JINA_API_KEY = os.getenv("JINA_API_KEY")
 
 
+# LangSmith Tracing
+LANGSMITH_TRACING = os.getenv("LANGSMITH_TRACING", "false")
+LANGSMITH_ENDPOINT = os.getenv("LANGSMITH_ENDPOINT")
+LANGSMITH_API_KEY = os.getenv("LANGSMITH_API_KEY")
+LANGSMITH_PROJECT = os.getenv("LANGSMITH_PROJECT")
+
+
 BASE_DIR = Path.cwd().parent if Path.cwd().name == "notebooks" else Path.cwd()
 DATA_FILE_PATH = BASE_DIR / "data" / "hr_policy.txt"
 VECTOR_STORE_PATH = BASE_DIR / "data" / "faiss_index"
