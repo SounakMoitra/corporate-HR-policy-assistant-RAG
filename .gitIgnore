@@ -41,6 +41,7 @@ desktop.ini
 
 # Logs & temp files
 logs/
+logs/*.log
 *.log
 *.tmp
 *.bak
