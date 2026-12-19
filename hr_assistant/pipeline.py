@@ -13,6 +13,10 @@ from hr_assistant.vector_store import (
     get_retriever,
 )
 
+from hr_assistant.logger import get_logger
+
+logger = get_logger(__name__)
+
 
 ## DATA INGESTION
 
@@ -21,17 +25,22 @@ def build_vector_store_for_document(file_path: str = config.DATA_FILE_PATH):
     
     if vector_store_exists():
         print("Saved index found. Loading saved index (fast, no re-embedding)....")
+        logger.info("Vector store already exits on disk; reusing Vector Store")
         return load_vector_store()
 
     print("No saved index found, building one from scratch...")
+    logger.info("No saved index found, building one from scratch...")
 
     documents = load_document(file_path)
     chunks = split_into_chunks(documents)
+
     print(f"Loaded '{file_path}' and split it into {len(chunks)} chunks.")
+    logger.info("Loaded '%s' and split it into %d chunks.", file_path, len(chunks))
 
     vector_store = build_vector_store(chunks)
     save_vector_store(vector_store)
     print("Vector store built and saved to disk.")
+    logger.info("Vector store built and saved to disk.")
 
     return vector_store
 
@@ -44,6 +53,8 @@ def build_hr_assistant(file_path: str = config.DATA_FILE_PATH):
     
     config.check_api_keys()
 
+    logger.info("Setting up the full RAG agent (HR assistant)")
+
     vector_store = build_vector_store_for_document(file_path)
     retriever = get_retriever(vector_store)
     search_tool = create_search_tool(retriever)
@@ -52,22 +63,35 @@ def build_hr_assistant(file_path: str = config.DATA_FILE_PATH):
     agent = create_hr_agent(llm, [search_tool])
 
     print("HR assistant is ready to take questions")
+    logger.info("Setup complete. HR assistant is ready to take questions")
+
     return agent
 
 
 def ask(agent, question: str) -> str:
     """ Ask the agent a question and return its final answer as plain text. """
-    
-    response = agent.invoke({
-        "messages": [
-            {
-                "role": "user", 
-                "content": question
-            }
-        ]
-    })
+
+    question = question.strip()
+    if not question:
+        raise ValueError("question must be a non-empty string")
+
+    logger.info("Received user question: '%s'", question)
+    try:
+        response = agent.invoke({
+            "messages": [
+                {
+                    "role": "user", 
+                    "content": question
+                }
+            ]
+        })
+    except Exception:
+        logger.exception("Agent invocation failed for question: '%s'; returning fallback_response", question)
+        fallback_response: str = "An Error occured! Please try again."
+        return fallback_response
     
     answer = response["messages"][-1].content
+    logger.info("Final answer generated for '%s'", question)
     
     return answer
 
