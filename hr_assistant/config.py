@@ -15,6 +15,7 @@ LANGSMITH_TRACING = os.getenv("LANGSMITH_TRACING", "false")
 LANGSMITH_ENDPOINT = os.getenv("LANGSMITH_ENDPOINT")
 LANGSMITH_API_KEY = os.getenv("LANGSMITH_API_KEY")
 LANGSMITH_PROJECT = os.getenv("LANGSMITH_PROJECT")
+LANGSMITH_URL=os.getenv("LANGSMITH_URL")
 
 
 BASE_DIR = Path.cwd().parent if Path.cwd().name == "notebooks" else Path.cwd()

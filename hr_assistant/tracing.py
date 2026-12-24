@@ -14,7 +14,7 @@ def check_langsmith_tracing() -> None:
         logger.info(
             "LangSmith tracing ENABLED - project '%s', traces at %s",
             config.LANGSMITH_PROJECT,
-            "https://smith.langchain.com",
+            config.LANGSMITH_URL,
         )
     else:
         logger.info("LangSmith tracing is OFF (set LANGSMITH_TRACING=true in .env to enable)")
