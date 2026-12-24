@@ -84,7 +84,8 @@ def ask(agent, question: str) -> str:
     # check for input safety
     input_is_safe, reason = check_input(question)
     if not input_is_safe:
-        return f"{REFUSAL_MESSAGE} {reason}"
+        # return f"{REFUSAL_MESSAGE} {reason}"
+        return REFUSAL_MESSAGE
 
     try:
         response = agent.invoke({
@@ -106,7 +107,8 @@ def ask(agent, question: str) -> str:
     # check for output safety
     output_is_safe, reason = check_output(answer)
     if not output_is_safe:
-        return f"{REFUSAL_MESSAGE} {reason}"
+        # return f"{REFUSAL_MESSAGE} {reason}"
+        return REFUSAL_MESSAGE
     
     return answer
 

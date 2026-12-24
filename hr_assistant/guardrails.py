@@ -118,7 +118,7 @@ def _check_safety(text: str, policy: str, label: str) -> tuple[bool, str]:
     """
     
     try:
-        response = _guard_llm.invoke(
+        response = _guard_llm.invoke([
             {
                 "role": "system", 
                 "content": policy
@@ -127,7 +127,7 @@ def _check_safety(text: str, policy: str, label: str) -> tuple[bool, str]:
                 "role": "user",
                 "content": framed_text,
             },
-        )
+        ])
 
         raw = response.content if isinstance(response.content, str) else str(response.content)
         payload = json.loads(raw)
