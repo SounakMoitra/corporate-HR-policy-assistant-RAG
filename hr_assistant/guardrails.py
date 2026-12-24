@@ -2,6 +2,7 @@ import json
 from langchain_groq import ChatGroq
 from hr_assistant import config
 from hr_assistant.logger import get_logger
+from typing import Any
 
 
 logger = get_logger(__name__)
@@ -87,7 +88,7 @@ EXAMPLES
 """
 
 
-def _is_violation(value: any) -> bool:
+def _is_violation(value: Any) -> bool:
     if isinstance(value, bool):
         return value
     if isinstance(value, (int, float)):
