@@ -14,6 +14,8 @@ from hr_assistant.vector_store import (
     get_retriever,
 )
 
+from hr_assistant.guardrails import check_input, check_output, REFUSAL_MESSAGE
+
 from hr_assistant.logger import get_logger
 
 logger = get_logger(__name__)
@@ -78,6 +80,12 @@ def ask(agent, question: str) -> str:
         raise ValueError("question must be a non-empty string")
 
     logger.info("Received user question: '%s'", question)
+
+    # check for input safety
+    input_is_safe, reason = check_input(question)
+    if not input_is_safe:
+        return f"{REFUSAL_MESSAGE} {reason}"
+
     try:
         response = agent.invoke({
             "messages": [
@@ -94,6 +102,11 @@ def ask(agent, question: str) -> str:
     
     answer = response["messages"][-1].content
     logger.info("Final answer generated for '%s'", question)
+
+    # check for output safety
+    output_is_safe, reason = check_output(answer)
+    if not output_is_safe:
+        return f"{REFUSAL_MESSAGE} {reason}"
     
     return answer
 
