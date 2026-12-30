@@ -27,6 +27,10 @@ LLM_MODEL_NAME = "openai/gpt-oss-20b"
 EMBEDDING_MODEL_NAME = "jina-embeddings-v2-base-en"
 GUARD_MODEL_NAME = "openai/gpt-oss-safeguard-20b"
 
+QDRANT_URL = os.getenv("QDRANT_URL")
+QDRANT_API_KEY = os.getenv("QDRANT_API_KEY")
+QDRANT_COLLECTION_NAME = os.getenv("QDRANT_COLLECTION_NAME", "hr_policy")
+
 
 CHUNK_SIZE = 500
 CHUNK_OVERLAP = 50
