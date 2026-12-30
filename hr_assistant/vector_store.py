@@ -91,14 +91,14 @@ def load_vector_store(collection_name: str | None = None) -> QdrantVectorStore:
 #     return vector_store
 
 
-@contextmanager
+@contextmanager  # turns a generator function into a context manager.
 def _qdrant_client() -> Iterator[QdrantClient]:
-    client = QdrantClient(url=config.QDRANT_URL)
+    client = QdrantClient(url=config.QDRANT_URL)  # setup
     
     try:
         yield client
     finally:
-        client.close()
+        client.close()  # cleanup
 
 
 def vector_store_exists() -> bool:

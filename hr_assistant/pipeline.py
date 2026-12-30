@@ -8,7 +8,6 @@ from hr_assistant.tracing import check_langsmith_tracing
 
 from hr_assistant.vector_store import (
     build_vector_store,
-    save_vector_store,
     load_vector_store,
     vector_store_exists,
     get_retriever,
@@ -28,11 +27,13 @@ def build_vector_store_for_document(file_path: str = config.DATA_FILE_PATH):
     
     if vector_store_exists():
         print("Saved index found. Loading saved index (fast, no re-embedding)....")
-        logger.info("Vector store already exits on disk; reusing Vector Store")
+        logger.info("Vector store already exits; reusing Vector Store")
         return load_vector_store()
 
-    print("No saved index found, building one from scratch...")
-    logger.info("No saved index found, building one from scratch...")
+    # print("No saved index found, building one from scratch...")
+    # logger.info("No saved index found, building one from scratch...")
+
+    logger.info("No Qdrant collection found, building one from scratch")
 
     documents = load_document(file_path)
     chunks = split_into_chunks(documents)
@@ -41,7 +42,9 @@ def build_vector_store_for_document(file_path: str = config.DATA_FILE_PATH):
     logger.info("Loaded '%s' and split it into %d chunks.", file_path, len(chunks))
 
     vector_store = build_vector_store(chunks)
-    save_vector_store(vector_store)
+    
+    # save_vector_store(vector_store)  # required for FAISS only
+
     print("Vector store built and saved to disk.")
     logger.info("Vector store built and saved to disk.")
 
